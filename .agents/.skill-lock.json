@@ -1,0 +1,47 @@
+{
+  "version": 2,
+  "skills": {
+    "perf-lighthouse": {
+      "name": "perf-lighthouse",
+      "source": "local",
+      "contentHash": "2ef96cebc94fda975a7bba9e37511bff65739c91e61b950be0bd3048b8c9760d",
+      "installedAt": "2026-11-15T17:53:30.960Z",
+      "updatedAt": "2026-11-15T17:53:30.973Z",
+      "agents": [
+        "cursor",
+        "claude-code",
+        "windsurf"
+      ],
+      "method": "copy",
+      "global": false
+    },
+    "perf-web-optimization": {
+      "name": "perf-web-optimization",
+      "source": "local",
+      "contentHash": "864bb35d6ec7e7755181886b57709b76d8b5da5181a6d8480cd412dd772f1ffb",
+      "installedAt": "2026-11-15T17:54:05.222Z",
+      "updatedAt": "2026-11-15T17:54:05.235Z",
+      "agents": [
+        "cursor",
+        "claude-code",
+        "windsurf"
+      ],
+      "method": "copy",
+      "global": false
+    },
+    "core-web-vitals": {
+      "name": "core-web-vitals",
+      "source": "local",
+      "contentHash": "3a67190e1dea1f2573d4fbb17071bbdac5ff4fd087d8cb5271094851c2acd559",
+      "installedAt": "2026-11-15T17:54:56.373Z",
+      "updatedAt": "2026-11-15T17:54:56.385Z",
+      "agents": [
+        "cursor",
+        "claude-code",
+        "windsurf"
+      ],
+      "method": "copy",
+      "global": false
+    }
+  }
+}
