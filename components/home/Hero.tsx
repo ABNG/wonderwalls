@@ -10,7 +10,8 @@ const Hero = () => {
       <Image
         src={heroImage}
         alt="Stone arch gateway built from dressed yellow limestone"
-        priority
+        preload
+        fetchPriority="high"
         fill
         sizes="100vw"
         className="hero-settle -z-20 object-cover"

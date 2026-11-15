@@ -20,7 +20,8 @@ const Logo = ({ isScrolled }: Props) => {
         <Image
           src={logoLight}
           alt={isScrolled ? "" : "WonderWalls"}
-          priority
+          loading="eager"
+          fetchPriority="high"
           className={cn(
             "col-start-1 row-start-1 h-10 w-auto transition-opacity duration-200 ease-out",
             isScrolled && "opacity-0",
@@ -30,7 +31,7 @@ const Logo = ({ isScrolled }: Props) => {
         <Image
           src={logoDark}
           alt={isScrolled ? "WonderWalls" : ""}
-          priority
+          loading="eager"
           className={cn(
             "col-start-1 row-start-1 h-10 w-auto transition-opacity duration-200 ease-out",
             !isScrolled && "opacity-0",
