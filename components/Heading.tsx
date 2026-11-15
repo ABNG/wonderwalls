@@ -8,7 +8,7 @@ type Props = {
 
 const Heading = ({ title, intro, className }: Props) => {
   return (
-    <div className={cn("flex flex-col gap-4", className)}>
+    <div data-reveal className={cn("flex flex-col gap-4", className)}>
       <span className="mortar-course" aria-hidden>
         <span />
         <span />

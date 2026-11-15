@@ -13,7 +13,7 @@ const Hero = () => {
         priority
         fill
         sizes="100vw"
-        className="-z-20 object-cover"
+        className="hero-settle -z-20 object-cover"
       />
       {/* Neutral scrims, darkest at the lower left where the text sits, so
           the words stay readable over the stone and the gateway sign */}

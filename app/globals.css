@@ -4,7 +4,8 @@
 
 @layer base {
   /* Warm limestone ramp: page #f7f4ee, card #fdfbf7, raised #efe9df,
-     text #1f1b16 / #5e554a / #7b7266. Accent #FFCC33 lives in tailwind.config. */
+     text #1f1b16 / #5e554a / #706757 (subtle darkened from #7b7266 to pass 4.5:1).
+     Focus ring uses stone-ink #8a6400 (4.9:1); the yellow ring was 1.4:1. Accent #FFCC33 lives in tailwind.config. */
   :root {
     --background: 40 36% 95.1%;
     --foreground: 33 17% 10.4%;
@@ -19,14 +20,14 @@
     --raised: 37 33% 90.6%;
     --muted: 37 33% 90.6%;
     --muted-foreground: 33 12% 32.9%;
-    --subtle-foreground: 34 9% 44.1%;
+    --subtle-foreground: 38 13% 39%;
     --accent: 37 33% 90.6%;
     --accent-foreground: 33 17% 10.4%;
     --destructive: 0 72% 51%;
     --destructive-foreground: 0 0% 98%;
     --border: 33 17% 10.4% / 0.1;
     --input: 33 17% 10.4% / 0.12;
-    --ring: 45 100% 60%;
+    --ring: 43 100% 27%;
     --radius: 0.625rem;
 
     --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
@@ -68,6 +69,50 @@
     animation: rise-in 500ms var(--ease-out) forwards;
     animation-delay: calc(var(--i, 0) * 60ms + 100ms);
   }
+
+  /* Hero photo settles from a slight zoom while the copy rises in. Transform
+     only, so it never delays LCP. */
+  .hero-settle {
+    animation: hero-settle 1600ms var(--ease-out) both;
+  }
+
+  /* Scroll reveal, driven by components/ScrollRevealClient.tsx. Markup ships
+     `data-reveal=""` (visible), so no-JS readers and crawlers see everything.
+     On mount, elements below the fold flip to "hidden" with no transition,
+     then to "shown" once, when they scroll into view. */
+  [data-reveal] {
+    transition:
+      opacity 600ms var(--ease-out),
+      transform 600ms var(--ease-out);
+    transition-delay: var(--reveal-delay, 0ms);
+  }
+  [data-reveal="hidden"] {
+    opacity: 0;
+    transform: translateY(16px);
+    transition: none;
+  }
+  /* The mortar course lays itself, bar by bar, as its heading rises. */
+  [data-reveal] .mortar-course > span {
+    transform-origin: left;
+    transition: transform 500ms var(--ease-out);
+    transition-delay: calc(var(--reveal-delay, 0ms) + 140ms);
+  }
+  [data-reveal] .mortar-course > span:nth-child(2) {
+    transition-delay: calc(var(--reveal-delay, 0ms) + 210ms);
+  }
+  [data-reveal] .mortar-course > span:nth-child(3) {
+    transition-delay: calc(var(--reveal-delay, 0ms) + 260ms);
+  }
+  [data-reveal="hidden"] .mortar-course > span {
+    transform: scaleX(0);
+    transition: none;
+  }
+}
+
+@keyframes hero-settle {
+  from {
+    transform: scale(1.06);
+  }
 }
 
 @keyframes rise-in {
@@ -94,5 +139,21 @@
   }
   html {
     scroll-behavior: auto;
+  }
+  .hero-settle {
+    animation: none;
+  }
+  /* Reduced motion keeps the fade, drops the movement */
+  [data-reveal] {
+    transition: opacity 200ms ease-out;
+  }
+  [data-reveal="hidden"] {
+    transform: none;
+    transition: none;
+  }
+  [data-reveal] .mortar-course > span,
+  [data-reveal="hidden"] .mortar-course > span {
+    transform: none;
+    transition: none;
   }
 }

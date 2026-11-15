@@ -13,7 +13,7 @@ export default function Home() {
   return (
     <>
       <StructuredData />
-      <main>
+      <main id="main">
         <Hero />
         <AboutUs />
         <Service />

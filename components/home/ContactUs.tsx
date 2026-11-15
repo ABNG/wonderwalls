@@ -3,6 +3,7 @@ import Container from "../Container";
 import Heading from "../Heading";
 import ContactUsInfo from "./ContactUsInfo";
 import { address, email, phone, whatsappUrl } from "@/lib/content";
+import { revealDelay } from "@/lib/utils";
 
 const ContactUs = () => {
   return (
@@ -13,7 +14,11 @@ const ContactUs = () => {
             title="Contact"
             intro="Tell us about the wall, room or house you have in mind and we will get back to you"
           />
-          <ul className="flex flex-col divide-y divide-border overflow-hidden rounded-2xl bg-card ring-1 ring-border">
+          <ul
+            data-reveal
+            style={revealDelay(1)}
+            className="flex flex-col divide-y divide-border overflow-hidden rounded-2xl bg-card ring-1 ring-border"
+          >
             <ContactUsInfo
               icon={MessageCircle}
               title="WhatsApp"

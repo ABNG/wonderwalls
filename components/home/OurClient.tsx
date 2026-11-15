@@ -1,6 +1,7 @@
 import Container from "../Container";
 import Heading from "../Heading";
 import { testimonials } from "@/lib/content";
+import { revealDelay } from "@/lib/utils";
 
 // Hidden until real testimonials are added in lib/content.ts
 const OurClient = () => {
@@ -11,9 +12,11 @@ const OurClient = () => {
         <div className="flex flex-col gap-10">
           <Heading title="What clients say" />
           <ul className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {testimonials.map((t) => (
+            {testimonials.map((t, i) => (
               <li
                 key={t.name}
+                data-reveal
+                style={revealDelay(i)}
                 className="flex flex-col justify-between gap-6 rounded-2xl bg-card p-6 ring-1 ring-border"
               >
                 <blockquote className="text-pretty font-display text-xl leading-snug text-foreground">
@@ -21,9 +24,7 @@ const OurClient = () => {
                 </blockquote>
                 <p className="text-sm">
                   <span className="font-medium text-foreground">{t.name}</span>
-                  {t.place && (
-                    <span className="text-subtle"> · {t.place}</span>
-                  )}
+                  {t.place && <span className="text-subtle"> · {t.place}</span>}
                 </p>
               </li>
             ))}

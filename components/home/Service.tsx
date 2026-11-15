@@ -3,6 +3,7 @@ import Container from "../Container";
 import Heading from "../Heading";
 import ServiceInfo from "./ServiceInfo";
 import { services } from "@/lib/content";
+import { revealDelay } from "@/lib/utils";
 
 // Icons in the same order as `services` in lib/content.ts
 const icons = [PaintRoller, Layers, BrickWall, HardHat];
@@ -20,6 +21,7 @@ const Service = () => {
             {services.map((service, i) => (
               <ServiceInfo
                 key={service.name}
+                style={revealDelay(i)}
                 icon={icons[i]}
                 title={service.name}
                 subtitle={service.description}

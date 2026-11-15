@@ -1,6 +1,7 @@
 import Container from "../Container";
 import Heading from "../Heading";
 import ExperienceInfo from "./ExperienceInfo";
+import { revealDelay } from "@/lib/utils";
 
 const AboutUs = () => {
   return (
@@ -9,7 +10,11 @@ const AboutUs = () => {
         <div className="grid items-center gap-12 md:grid-cols-[1.2fr_1fr] md:gap-16">
           <div className="flex flex-col gap-6">
             <Heading title="About us" />
-            <div className="flex max-w-xl flex-col gap-4 text-pretty text-base text-muted-foreground">
+            <div
+              data-reveal
+              style={revealDelay(1)}
+              className="flex max-w-xl flex-col gap-4 text-pretty text-base text-muted-foreground"
+            >
               <p>
                 WonderWalls is a building and finishing team based in Kyrenia.
                 For over 18 years we have painted, plastered and built homes
@@ -23,7 +28,11 @@ const AboutUs = () => {
             </div>
           </div>
           {/* The company's figures, moved here from the old stats band */}
-          <dl className="flex flex-col divide-y divide-border rounded-2xl bg-card ring-1 ring-border">
+          <dl
+            data-reveal
+            style={revealDelay(2)}
+            className="flex flex-col divide-y divide-border rounded-2xl bg-card ring-1 ring-border"
+          >
             <ExperienceInfo
               value={1200}
               suffix="+"

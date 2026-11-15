@@ -8,10 +8,16 @@ type Props = {
   external?: boolean;
 };
 
-const ContactUsInfo = ({ title, detail, href, external, icon: Icon }: Props) => {
+const ContactUsInfo = ({
+  title,
+  detail,
+  href,
+  external,
+  icon: Icon,
+}: Props) => {
   const body = (
     <>
-      <span className="grid size-10 shrink-0 place-items-center rounded-[10px] bg-raised text-foreground">
+      <span className="grid size-10 shrink-0 place-items-center rounded-[10px] bg-raised text-foreground transition-colors duration-150 ease-out group-hover:bg-borderColor">
         <Icon className="size-5" strokeWidth={1.5} aria-hidden />
       </span>
       <span className="flex min-w-0 flex-1 flex-col">
@@ -35,7 +41,9 @@ const ContactUsInfo = ({ title, detail, href, external, icon: Icon }: Props) => 
       {href ? (
         <a
           href={href}
-          {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+          {...(external
+            ? { target: "_blank", rel: "noopener noreferrer" }
+            : {})}
           className="group flex items-center gap-4 p-4 outline-none transition-colors duration-150 ease-out hover:bg-raised focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring md:px-6"
         >
           {body}
