@@ -54,8 +54,10 @@ const Hero = () => {
             <InteractiveHoverButton href="/#contact" text="Get a quote" />
             <Link
               href="/#service"
-              className="inline-flex h-12 items-center rounded-[10px] border border-white/25 px-5 font-medium text-white outline-none transition-[background-color,transform] duration-150 ease-out hover:bg-white/10 focus-visible:ring-2 focus-visible:ring-white active:scale-[0.97]"
+              className="relative inline-flex h-12 items-center rounded-[10px] border border-white/25 px-5 font-medium text-white outline-none transition-[background-color,transform] duration-150 ease-out hover:bg-white/10 focus-visible:ring-2 focus-visible:ring-white active:scale-[0.97]"
             >
+              {/* A yellow glow circles the border, see .moving-border in globals.css */}
+              <span aria-hidden className="moving-border" />
               See our services
             </Link>
           </div>

@@ -1,4 +1,4 @@
-import { ArrowRight } from "lucide-react";
+import { ArrowUpRight, MessageCircle } from "lucide-react";
 import Container from "../Container";
 import Heading from "../Heading";
 import ServiceInfo from "./ServiceInfo";
@@ -28,25 +28,44 @@ const Service = () => {
               />
             ))}
           </ol>
-          <p
+          {/* Closing row of the ledger: same rule as the trades above, the
+              question on the left, the way in on the right. */}
+          <div
             data-reveal
-            className="text-pretty text-base text-muted-foreground"
+            className="-mt-2 flex flex-col gap-3 border-t border-foreground/15 pt-6 sm:flex-row sm:items-center sm:justify-between sm:gap-8"
           >
-            Not sure which you need?{" "}
+            <div className="flex flex-col gap-1">
+              <p className="font-display text-xl leading-snug text-foreground">
+                Not sure which you need?
+              </p>
+              <p className="text-pretty text-sm text-muted-foreground">
+                Send a photo of the wall or room and we will point you to the
+                right trade
+              </p>
+            </div>
             <a
               href={whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="group inline-flex items-center gap-1 rounded-sm font-medium text-foreground underline decoration-borderColor decoration-2 underline-offset-4 outline-none transition-[text-decoration-color] duration-150 ease-out hover:decoration-foreground focus-visible:ring-2 focus-visible:ring-ring"
+              className="group relative inline-flex h-11 shrink-0 items-center gap-2 self-start rounded-sm font-medium text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring sm:self-auto"
             >
-              Send us a photo on WhatsApp
-              <ArrowRight
-                className="size-4 transition-transform duration-200 ease-out group-hover:translate-x-0.5"
+              <MessageCircle
+                className="size-[18px] text-stone-ink"
+                strokeWidth={1.75}
+                aria-hidden
+              />
+              {/* Yellow rule at rest; on hover an ink rule draws over it
+                  from the left (transform only, like the nav underline). */}
+              <span className="relative pb-0.5 before:absolute before:inset-x-0 before:-bottom-0.5 before:h-0.5 before:rounded-full before:bg-borderColor after:absolute after:inset-x-0 after:-bottom-0.5 after:h-0.5 after:origin-left after:scale-x-0 after:rounded-full after:bg-foreground after:transition-transform after:ease-out after:[transition-duration:250ms] group-hover:after:scale-x-100 group-focus-visible:after:scale-x-100 motion-reduce:after:transition-none">
+                Send us a photo on WhatsApp
+              </span>
+              <ArrowUpRight
+                className="size-4 text-subtle transition-[transform,color] duration-200 ease-out group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-foreground"
                 strokeWidth={1.75}
                 aria-hidden
               />
             </a>
-          </p>
+          </div>
         </div>
       </Container>
     </section>

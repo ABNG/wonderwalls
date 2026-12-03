@@ -107,6 +107,79 @@
     transform: scaleX(0);
     transition: none;
   }
+
+  /* Shine on the header Call button, after 21st.dev's Shining Button
+     (preetsuthar17), in CSS. A diagonal band of light waits off the left
+     edge; on hover or keyboard focus it sweeps across once. Leaving resets it
+     instantly (no transition on the way back), so it never sweeps in reverse.
+     Transform only. Hover is gated to real pointers so a tap doesn't leave it
+     stuck. */
+  .call-shine {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(
+      110deg,
+      transparent 30%,
+      rgb(255 255 255 / 0.7) 50%,
+      transparent 70%
+    );
+    transform: translateX(-110%);
+  }
+  @media (hover: hover) {
+    .group:hover > .call-shine {
+      transform: translateX(110%);
+      transition: transform 750ms var(--ease-out);
+    }
+  }
+  .group:focus-visible > .call-shine {
+    transform: translateX(110%);
+    transition: transform 750ms var(--ease-out);
+  }
+}
+
+@layer components {
+  /* Moving border on the hero's "See our services", after 21st.dev's Moving
+     Border (Aceternity), in CSS. A soft yellow glow travels round the
+     button's 1px border: this span sits exactly over the border, is masked to
+     that ring, and the glow (::after) rides `offset-path` round the rounded
+     rect. The button stays see-through over the photo. Hidden where
+     offset-path rect() is unsupported and for reduced motion, leaving the
+     plain white outline. */
+  .moving-border {
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    border: 1px solid transparent;
+    pointer-events: none;
+    mask:
+      linear-gradient(transparent, transparent) padding-box,
+      linear-gradient(#000, #000) border-box;
+    mask-composite: intersect;
+  }
+  .moving-border::after {
+    content: "";
+    display: none;
+    position: absolute;
+    width: 72px;
+    aspect-ratio: 1;
+    background: radial-gradient(#ffcc33 35%, rgb(255 204 51 / 0) 65%);
+    offset-path: rect(0 auto auto 0 round 10px);
+    offset-anchor: 50% 50%;
+    offset-rotate: 0deg;
+    animation: moving-border 4s linear infinite;
+  }
+  @supports (offset-path: rect(0 auto auto 0)) {
+    .moving-border::after {
+      display: block;
+    }
+  }
+}
+
+@keyframes moving-border {
+  to {
+    offset-distance: 100%;
+  }
 }
 
 @keyframes hero-settle {
@@ -155,5 +228,14 @@
   [data-reveal="hidden"] .mortar-course > span {
     transform: none;
     transition: none;
+  }
+  /* No travelling glow; the plain outline stays */
+  .moving-border::after {
+    display: none;
+    animation: none;
+  }
+  /* No sweep; the hover colour change still shows */
+  .call-shine {
+    display: none;
   }
 }
