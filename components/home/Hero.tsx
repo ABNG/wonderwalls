@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import Container from "../Container";
-import { InteractiveHoverButton } from "@/components/ui/interactive-hover-button";
 import { heroImage } from "@/lib/content";
 
 const Hero = () => {
@@ -51,13 +51,20 @@ const Hero = () => {
             className="rise-in flex flex-wrap gap-3 pt-2"
             style={{ "--i": 3 } as React.CSSProperties}
           >
-            <InteractiveHoverButton href="/#contact" text="Get a quote" />
+            <Link
+              href="/#contact"
+              className="group inline-flex h-12 items-center gap-2 rounded-[10px] bg-borderColor px-5 font-medium text-[#1f1b16] outline-none transition-[background-color,transform] duration-150 ease-out hover:bg-[#f5c022] focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-black active:scale-[0.97]"
+            >
+              Get a quote
+              <ArrowRight
+                className="size-4 transition-transform duration-200 ease-out group-hover:translate-x-0.5"
+                strokeWidth={1.75}
+              />
+            </Link>
             <Link
               href="/#service"
-              className="relative inline-flex h-12 items-center rounded-[10px] border border-white/25 px-5 font-medium text-white outline-none transition-[background-color,transform] duration-150 ease-out hover:bg-white/10 focus-visible:ring-2 focus-visible:ring-white active:scale-[0.97]"
+              className="inline-flex h-12 items-center rounded-[10px] border border-white/25 px-5 font-medium text-white outline-none transition-[background-color,transform] duration-150 ease-out hover:bg-white/10 focus-visible:ring-2 focus-visible:ring-white active:scale-[0.97]"
             >
-              {/* A yellow glow circles the border, see .moving-border in globals.css */}
-              <span aria-hidden className="moving-border" />
               See our services
             </Link>
           </div>
