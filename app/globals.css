@@ -69,6 +69,15 @@
     animation: rise-in 500ms var(--ease-out) forwards;
     animation-delay: calc(var(--i, 0) * 60ms + 100ms);
   }
+  /* The h1 is the page's Largest Contentful Paint. Chrome skips an element
+     whose first paint is fully transparent, so the headline starts at 0.4
+     opacity instead of 0: it still rises and brightens, but it is painted
+     (and counted) in the very first frame. */
+  .rise-in.rise-in-lcp {
+    opacity: 1;
+    animation-name: rise-in-lcp;
+    animation-fill-mode: both;
+  }
 
   /* Hero photo settles from a slight zoom while the copy rises in. Transform
      only, so it never delays LCP. */
@@ -199,6 +208,13 @@
   }
 }
 
+@keyframes rise-in-lcp {
+  from {
+    opacity: 0.4;
+    transform: translateY(8px);
+  }
+}
+
 @keyframes fade-in {
   to {
     opacity: 1;
@@ -209,6 +225,9 @@
   .rise-in {
     animation-name: fade-in;
     animation-duration: 200ms;
+  }
+  .rise-in.rise-in-lcp {
+    animation: none;
   }
   html {
     scroll-behavior: auto;

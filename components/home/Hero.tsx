@@ -35,7 +35,7 @@ const Hero = () => {
             Kyrenia · Girne, Cyprus
           </p>
           <h1
-            className="rise-in text-balance font-display text-[40px] font-normal leading-[1.05] tracking-[-0.03em] sm:text-6xl md:text-[72px]"
+            className="rise-in rise-in-lcp text-balance font-display text-[40px] font-normal leading-[1.05] tracking-[-0.03em] sm:text-6xl md:text-[72px]"
             style={{ "--i": 1 } as React.CSSProperties}
           >
             Painting, plastering and stone walls in Kyrenia
