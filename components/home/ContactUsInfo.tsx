@@ -8,6 +8,7 @@ type Props = {
   external?: boolean;
 };
 
+// One row of the contact list, styled for the dark Contact band.
 const ContactUsInfo = ({
   title,
   detail,
@@ -17,18 +18,18 @@ const ContactUsInfo = ({
 }: Props) => {
   const body = (
     <>
-      <span className="grid size-10 shrink-0 place-items-center rounded-[10px] bg-raised text-foreground transition-colors duration-150 ease-out group-hover:bg-borderColor">
+      <span className="grid size-10 shrink-0 place-items-center rounded-[10px] bg-white/10 text-white transition-[background-color,color] duration-150 ease-out group-hover:bg-borderColor group-hover:text-[#1f1b16]">
         <Icon className="size-5" strokeWidth={1.5} aria-hidden />
       </span>
       <span className="flex min-w-0 flex-1 flex-col">
-        <span className="text-sm text-subtle">{title}</span>
-        <span className="truncate font-medium tabular-nums text-foreground">
+        <span className="text-sm text-white/60">{title}</span>
+        <span className="truncate font-medium tabular-nums text-white">
           {detail}
         </span>
       </span>
       {href && (
         <ArrowUpRight
-          className="size-4 shrink-0 text-subtle transition-transform duration-200 ease-out group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+          className="size-4 shrink-0 text-white/60 transition-transform duration-200 ease-out group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
           strokeWidth={1.5}
           aria-hidden
         />
@@ -44,7 +45,7 @@ const ContactUsInfo = ({
           {...(external
             ? { target: "_blank", rel: "noopener noreferrer" }
             : {})}
-          className="group flex items-center gap-4 p-4 outline-none transition-colors duration-150 ease-out hover:bg-raised focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring md:px-6"
+          className="group flex items-center gap-4 p-4 outline-none transition-colors duration-150 ease-out hover:bg-white/[0.06] focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-white md:px-6"
         >
           {body}
         </a>

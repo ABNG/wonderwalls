@@ -1,31 +1,32 @@
-import type { LucideIcon } from "lucide-react";
-
 type Props = {
-  icon: LucideIcon;
+  index: number;
   title: string;
   subtitle: string;
   style?: React.CSSProperties;
 };
 
-const ServiceInfo = ({ title, subtitle, icon: Icon, style }: Props) => {
+// One trade in the numbered Services list: a rule across the top (like a
+// course line), the number in stone ink, then name and description.
+const ServiceInfo = ({ index, title, subtitle, style }: Props) => {
   return (
-    <article
+    <li
       data-reveal
       style={style}
-      className="flex flex-col gap-4 rounded-2xl bg-card p-6 ring-1 ring-border"
+      className="flex flex-col gap-3 border-t border-foreground/15 pb-8 pt-6"
     >
-      <span className="grid size-10 place-items-center rounded-[10px] bg-raised text-foreground">
-        <Icon className="size-5" strokeWidth={1.5} aria-hidden />
+      <span
+        aria-hidden
+        className="font-display text-sm tabular-nums text-stone-ink"
+      >
+        {String(index).padStart(2, "0")}
       </span>
-      <div className="flex flex-col gap-2">
-        <h3 className="text-lg font-medium leading-snug text-foreground">
-          {title}
-        </h3>
-        <p className="text-pretty text-sm leading-relaxed text-muted-foreground">
-          {subtitle}
-        </p>
-      </div>
-    </article>
+      <h3 className="font-display text-2xl font-normal leading-tight tracking-[-0.01em] text-foreground">
+        {title}
+      </h3>
+      <p className="text-pretty text-sm leading-relaxed text-muted-foreground">
+        {subtitle}
+      </p>
+    </li>
   );
 };
 
